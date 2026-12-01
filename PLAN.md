@@ -1,83 +1,91 @@
-# Project Plan: <project name>
+Project Plan: Humanitarian Report Search Assistant using RAG
+Team: Farid Ahmad Hamidi
 
-**Team:** <names, or your name if solo>
-**Dataset / source:** <name + link>
-**Project type:** <regression / classification / LLM or agent>
+Dataset / source:
 
-<!--
-How to submit: fill out every section, then commit and push this file to
-your repo.
-Before you write: download and OPEN your dataset. Check it really has the
-columns / labels / text you need. Many plans break on day one because of this.
-Keep it to about one page. Be concrete: we will compare this plan with what
-you actually did in your final presentation, and that's a good thing.
--->
+UNDP Global Multidimensional Poverty Index 2026
+IOM World Migration Report 2026
+Project type: LLM / RAG (Retrieval-Augmented Generation)
 
-## 1. Goal & why
-<!--
-What problem are you solving, and for whom? Describe it in business terms,
-not just as a metric. Why does it matter? How would someone use the result?
-Example: "A bike-sharing company wants to know how many bikes are needed per
-hour, so it can move bikes to busy stations before they run out."
--->
+1. Goal & why
+Humanitarian organizations publish large reports containing valuable information about poverty, migration, development, and displacement. These documents can be hundreds of pages long, making it difficult for users to quickly find relevant information.
 
-## 2. Data
-<!-- Source and link, size (rows/columns), target variable, known issues
-(missing values, imbalance, small size, leaky columns, ...). -->
-- Source:
-- Size:
-- Target:
-- Known issues:
+The goal of this project is to build an AI-powered Humanitarian Knowledge Assistant that allows users to ask questions in natural language and receive answers from official UN and NGO reports.
 
-## 3. Success criteria
-<!-- Which metric, and why does it fit the goal above? What is your simple
-baseline (e.g. predict the mean / majority class / keyword search)?
-What result would actually be useful? -->
-- Metric:
-- Baseline:
-- "Good enough" means:
+The system will help users save time by searching documents automatically and retrieving relevant information.
 
-## 4. Scope
-<!-- Be explicit about what you will NOT do. That is how you finish on time. -->
-- In scope:
-- Out of scope:
+Example questions:
 
-## 5. Timeline & milestones
-<!--
-You set the milestones, but each one must be MEASURABLE: what is committed
-in the repo by that date, and how can we check it?
+What are the main drivers of migration?
+How many people live in multidimensional poverty?
+What are the key findings of the World Migration Report 2026?
+Summarize the poverty report.
+2. Data
+Source:
 
-Too vague:   "Nov 30: experiments"
-Measurable:  "Nov 30: train.py trains a logistic regression; test F1 is logged"
+UNDP Global Multidimensional Poverty Index 2026
+IOM World Migration Report 2026
+Size:
 
-Example first milestones:
-- ML:          "Nov 25: data loaded and cleaned, baseline model (e.g. predict
-                the majority class) committed, its score logged"
-- Agent / LLM: "Nov 25: script runs the agent on 10 test inputs, outputs saved
-                in the repo, score (x/10 correct) logged"
+UNDP Report: 25 pages
+IOM Report: 338 pages
+Total extracted text: approximately 984,000 characters
+Total chunks created: 1,969
+Target:
 
-Teams: every milestone needs an owner.
-Git is required: commit regularly with messages that say what you tried.
-Log your experiments outside this file: in MLflow (suggested) or in a
-separate results file in the repo.
--->
+Retrieve the most relevant document chunks that answer a user's question.
+Known issues:
 
-| Date | What is committed in the repo | How we can check it | Owner |
-|---|---|---|---|
-| Wed, Nov 25 | | | |
-| Mon, Nov 30 | | | |
-| Wed, Dec 2 | | | |
-| Mon, Dec 7 | | | |
-| Wed, Dec 9 | Final presentation | Slides in repo, presented in class | all |
+Large document sizes
+PDF formatting inconsistencies
+Extracted text may contain headers and page breaks
+No labeled training data available
+3. Success criteria
+Metric:
 
-## 6. Risks & fallback
-<!-- At least one: what could go wrong (data, time, skills, API access)?
-What will you do then? -->
-| Risk | Fallback |
-|---|---|
-| | |
+Retrieval relevance
+Ability to retrieve useful document chunks for user questions
+Manual evaluation of answer quality
+Baseline:
 
-## 7. Plan changes
-<!-- Not needed for the first version of the plan. When the plan changes,
-note what changed and why. Changes are expected. They go into your
-"plan vs. reality" slide at the end. -->
+Traditional keyword search
+"Good enough" means:
+
+Users receive relevant answers with supporting information from the reports.
+The system successfully retrieves useful document sections for most test questions.
+4. Scope
+In scope
+PDF text extraction
+Text chunking
+Sentence embeddings
+FAISS vector database
+Semantic search
+Question-answer interface
+Streamlit application
+Source citation of retrieved documents
+Out of scope
+Fine-tuning large language models
+Training custom language models
+Multi-language translation
+Voice assistants
+Web deployment
+5. Timeline & milestones
+Date	What is committed in the repo	How we can check it	Owner
+Dec 1	Environment setup, datasets downloaded, PDF extraction working	Scripts run successfully and PDFs load	Farid
+Dec 3	Text chunking completed	Chunk counts logged in console	Farid
+Dec 5	Embeddings generated and stored	Embedding generation script runs	Farid
+Dec 7	FAISS semantic search implemented	User queries return relevant chunks	Farid
+Dec 8	Streamlit interface completed	Local demo works	Farid
+Dec 9	Final presentation	Slides in repository and demo presented	Farid
+6. Risks & fallback
+Risk	Fallback
+Embedding libraries incompatible with Python version	Use Python 3.12 environment
+PDF extraction quality issues	Clean extracted text manually or use alternative PDF loaders
+Time limitations	Deliver working retrieval system without advanced UI
+Large document processing time	Use smaller document subsets during development
+7. Plan changes
+Initial project scope focuses on two humanitarian reports from UNDP and IOM.
+
+Additional reports from WFP, UNHCR, or the World Bank may be added later if time permits.
+
+The project may be expanded with answer generation and additional evaluation metrics depending on development progress.
