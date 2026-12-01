@@ -64,8 +64,14 @@ if st.button("Search") and question:
 
     for i, idx in enumerate(indices[0], start=1):
 
-        st.markdown(f"### Result {i}")
+        with st.expander(f"Result {i}", expanded=(i == 1)):
 
-        st.write(chunks[idx])
+            chunk = chunks[idx]
+
+            st.markdown(
+                f"📄 **Source:** {chunk['source']}"
+            )
+
+            st.write(chunk["text"])
 
         st.divider()

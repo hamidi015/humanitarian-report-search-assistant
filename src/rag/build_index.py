@@ -29,13 +29,19 @@ for pdf_file in pdf_folder.glob("*.pdf"):
         for i in range(0, len(full_text), CHUNK_SIZE)
     ]
 
-    all_chunks.extend(chunks)
+for chunk in chunks:
+    all_chunks.append({
+        "source": pdf_file.name,
+        "text": chunk
+    })
 
 print(f"\nTotal chunks: {len(all_chunks)}")
 
 model = SentenceTransformer("all-MiniLM-L6-v2")
 
-embeddings = model.encode(all_chunks)
+embeddings = model.encode(
+    [item["text"] for item in all_chunks]
+)
 
 dimension = embeddings.shape[1]
 
