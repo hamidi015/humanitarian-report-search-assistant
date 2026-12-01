@@ -5,7 +5,7 @@ import faiss
 import numpy as np
 import pickle
 
-CHUNK_SIZE = 500
+CHUNK_SIZE = 1000
 
 pdf_folder = Path("data/reports")
 
@@ -18,7 +18,7 @@ for pdf_file in pdf_folder.glob("*.pdf"):
 
     full_text = ""
 
-    for page in reader.pages:
+    for page in reader.pages[3:]:
         text = page.extract_text()
 
         if text:
