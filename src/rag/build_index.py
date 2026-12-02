@@ -29,11 +29,11 @@ for pdf_file in pdf_folder.glob("*.pdf"):
         for i in range(0, len(full_text), CHUNK_SIZE)
     ]
 
-for chunk in chunks:
-    all_chunks.append({
-        "source": pdf_file.name,
-        "text": chunk
-    })
+    for chunk in chunks:
+        all_chunks.append({
+            "source": pdf_file.name,
+            "text": chunk
+        })
 
 print(f"\nTotal chunks: {len(all_chunks)}")
 

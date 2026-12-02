@@ -18,7 +18,22 @@ model = SentenceTransformer("all-MiniLM-L6-v2")
 print("Search engine ready!")
 print("Type 'exit' to quit.\n")
 
+print("=" * 60)
+print("Example Questions")
+print("=" * 60)
+
+print("1. What is multidimensional poverty?")
+print("2. How many people live in multidimensional poverty?")
+print("3. What causes migration?")
+print("4. What are migration pathways?")
+print("5. How does poverty affect children?")
+print("6. What is international migration?")
+
+print("\nType your own question below.")
+print("=" * 60)
+
 while True:
+
     question = input("Ask a question: ")
 
     if question.lower() == "exit":
@@ -35,8 +50,17 @@ while True:
     print("\nTop Results:\n")
 
     for idx in indices[0]:
+
+        chunk = chunks[idx]
+
         print("=" * 80)
-        print(chunks[idx][:1000])
+
+        print(f"Source: {chunk['source']}")
+
+        print()
+
+        print(chunk["text"][:1000])
+
         print()
 
     print("-" * 80)
