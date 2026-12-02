@@ -19,14 +19,13 @@ st.info("""
 Example Questions:
 
 • What is multidimensional poverty?
-
 • How many people live in multidimensional poverty?
-
 • What causes migration?
-
 • What are migration pathways?
-
 • How does poverty affect children?
+• How many times does migration appear?
+• How many times does poverty appear?
+• How many times does UNDP appear?
 """)
 
 @st.cache_resource
