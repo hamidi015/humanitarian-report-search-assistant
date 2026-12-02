@@ -21,15 +21,74 @@ f26-redi-ml-final-project-hamidi015/
 ---
 
 ## 🎯 Project Overview
+Project Title
+📘 Humanitarian Report Search Assistant using RAG
 
-> Replace this section with a short summary of your final project.
+Problem Statement
+Humanitarian reports often contain hundreds of pages of information. Finding specific information manually is time-consuming and difficult.
 
-- **Problem Statement:** What question or task are you solving?
-- **Dataset:** Where does the data come from and what features does it contain?
-- **Approach & Models:** Which ML models or techniques did you evaluate?
-- **Results:** Key metrics and takeaways from your experiments.
+This project helps users search and retrieve relevant information from large humanitarian reports using semantic search.
 
----
+Dataset
+The project uses:
+
+Dataset
+The project uses:
+
+UNDP Global Multidimensional Poverty Report 2026
+IOM World Migration Report 2026
+Total processed:
+
+363 pages
+Approximately 1 million characters
+
+363 pages
+Approximately 1 million characters
+Approach
+The system follows a Retrieval-Augmented Generation (RAG) workflow:
+
+PDF Reports
+     ↓
+Text Extraction
+     ↓
+Chunking
+     ↓
+Embeddings
+     ↓
+FAISS Search
+     ↓
+Streamlit Interface
+
+Technologies used:
+
+Python
+PyPDF
+Sentence Transformers
+FAISS
+Streamlit
+Results
+
+✅ 2 humanitarian reports processed
+
+✅ 363 pages analyzed
+
+✅ 985 searchable chunks created
+
+✅ Semantic search implemented
+
+✅ Source tracking implemented
+
+✅ Interactive Streamlit application built
+
+Application Screenshots
+
+Home Page
+![alt text](presentation/screenshots/home_page.png)
+Poverty Search Example
+![alt text](presentation/screenshots/poverty_search.png)
+Migration Search Example
+![alt text](presentation/screenshots/migration_search.png)
+
 
 ## 🚀 Environment Setup
 
