@@ -53,6 +53,47 @@ question = st.text_input(
 
 if st.button("Search") and question:
 
+    question_lower = question.lower()
+
+    # Count feature
+    if "how many times" in question_lower:
+
+        words = question_lower.split()
+
+        keyword = words[-2] if words[-1] == "appear?" else words[-1]
+
+        keyword = keyword.replace("?", "")
+
+        results = {}
+        total_count = 0
+
+        for chunk in chunks:
+
+            source = chunk["source"]
+
+            count = chunk["text"].lower().count(
+                keyword.lower()
+            )
+
+            if source not in results:
+                results[source] = 0
+
+            results[source] += count
+            total_count += count
+
+        st.subheader("Keyword Statistics")
+
+        for source, count in results.items():
+            st.write(
+                f"📄 {source}: {count} times"
+            )
+
+        st.success(
+            f"Total occurrences of '{keyword}': {total_count}"
+        )
+
+        st.stop()
+
     question_embedding = model.encode([question])
 
     distances, indices = index.search(
