@@ -15,18 +15,18 @@ st.write(
     "Search information inside the UNDP Poverty Report and the IOM Migration Report."
 )
 
-st.info("""
-Example Questions:
+with st.expander("📖 Example Questions (Click to expand)"):
 
-• What is multidimensional poverty?
-• How many people live in multidimensional poverty?
-• What causes migration?
-• What are migration pathways?
-• How does poverty affect children?
-• How many times does migration appear?
-• How many times does poverty appear?
-• How many times does UNDP appear?
-""")
+    st.markdown("""
+    - What is multidimensional poverty?
+    - How many people live in multidimensional poverty?
+    - What causes migration?
+    - What are migration pathways?
+    - How does poverty affect children?
+    - How many times does migration appear?
+    - How many times does poverty appear?
+    - How many times does UNDP appear?
+    """)
 
 @st.cache_resource
 def load_model():
@@ -46,8 +46,12 @@ index = load_index()
 chunks = load_chunks()
 
 question = st.text_input(
-    "Ask a question",
-    placeholder="What is multidimensional poverty?"
+    "🤔 What would you like to search?",
+    placeholder="Type your question here..."
+)
+
+st.caption(
+    "Ask anything about poverty, migration, statistics, or keyword frequency inside the reports."
 )
 
 if st.button("Search") and question:

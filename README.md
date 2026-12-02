@@ -22,15 +22,12 @@ f26-redi-ml-final-project-hamidi015/
 
 ## 🎯 Project Overview
 Project Title
-📘 Humanitarian Report Search Assistant using RAG
+📘 Humanitarian Report Search Assistant using Semantic Search
 
 Problem Statement
 Humanitarian reports often contain hundreds of pages of information. Finding specific information manually is time-consuming and difficult.
 
 This project helps users search and retrieve relevant information from large humanitarian reports using semantic search.
-
-Dataset
-The project uses:
 
 Dataset
 The project uses:
@@ -72,13 +69,32 @@ Results
 
 ✅ 363 pages analyzed
 
-✅ 985 searchable chunks created
+✅ 981 searchable chunks created
 
 ✅ Semantic search implemented
 
 ✅ Source tracking implemented
 
 ✅ Interactive Streamlit application built
+
+✅ Migration report indexing fixed
+
+✅ Keyword frequency analytics implemented
+
+✅ Document-level statistics implemented
+
+Example Questions
+Semantic Search
+What is multidimensional poverty?
+How many people live in multidimensional poverty?
+What causes migration?
+What are migration pathways?
+How does poverty affect children?
+Keyword Analytics
+How many times does migration appear?
+How many times does poverty appear?
+How many times does UNDP appear?
+How many times does people appear?
 
 Application Screenshots
 
@@ -88,6 +104,14 @@ Poverty Search Example
 ![alt text](presentation/screenshots/poverty_search.png)
 Migration Search Example
 ![alt text](presentation/screenshots/migration_search.png)
+
+## Future Improvements
+RAG + LLM answer generation
+Automatic report summaries
+Additional humanitarian reports
+Interactive dashboards
+Advanced statistics and visualizations
+Cloud deployment
 
 
 ## 🚀 Environment Setup
